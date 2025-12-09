@@ -1,0 +1,31 @@
+services:
+  mysql:
+    image:  mysql:8.0
+    container_name: mysql_container
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: ecommerce
+      MYSQL_USER: dev
+      MYSQL_PASSWORD: dev1234
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - mysql-network
+
+  adminer:
+    image: adminer
+    container_name: adminer-ui_container
+    restart: always
+    ports:
+      - "8081:8080"
+    networks:
+      - mysql-network
+
+networks:
+  mysql-network:
+
+volumes:
+  mysql_data:
